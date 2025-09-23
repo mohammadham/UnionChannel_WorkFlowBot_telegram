@@ -3,8 +3,15 @@ import json
 from typing import Dict, List, Optional, Tuple
 from database import db
 
+# Import advanced engine
+try:
+    from advanced_rule_engine import advanced_engine
+    ADVANCED_ENGINE_AVAILABLE = True
+except ImportError:
+    ADVANCED_ENGINE_AVAILABLE = False
+
 class RuleEngine:
-    """موتور پردازش قوانین پیام‌ها"""
+    """موتور پردازش قوانین پیام‌ها - حالت سازگاری"""
     
     def __init__(self):
         self.rule_processors = {
@@ -30,6 +37,24 @@ class RuleEngine:
         Returns:
             متن نهایی پیام یا None اگر باید بلاک شود
         """
+        
+        # استفاده از موتور پیشرفته اگر در دسترس باشد
+        if ADVANCED_ENGINE_AVAILABLE:
+            return advanced_engine.process_message(
+                message_text, source_channel_id,
+                workflow_template_before, workflow_template_after
+            )
+        
+        # حالت سازگاری - موتور قدیمی
+        return self._legacy_process_message(
+            message_text, source_channel_id,
+            workflow_template_before, workflow_template_after
+        )
+    
+    def _legacy_process_message(self, message_text: str, source_channel_id: int, 
+                               workflow_template_before: str = "", 
+                               workflow_template_after: str = "") -> Optional[str]:
+        """موتور قدیمی برای سازگاری"""
         
         # بررسی قوانین تبلیغات کلی
         if self._check_ad_rules(message_text):

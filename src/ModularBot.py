@@ -20,6 +20,16 @@ from workflow_manager import workflow_manager
 from rule_engine import rule_engine
 from channel_validator import channel_validator
 
+# Import فاز 4 components
+try:
+    from template_ui_manager import template_ui_manager
+    from advanced_rule_manager import advanced_rule_manager
+    PHASE4_AVAILABLE = True
+    print("✨ فاز 4 فعال: سیستم قالب و تگ‌گذاری")
+except ImportError:
+    PHASE4_AVAILABLE = False
+    print("⚠️ فاز 4 در دسترس نیست")
+
 class ModularBot(telepot.helper.ChatHandler):
     def __init__(self, *args, **kwargs):
         super(ModularBot, self).__init__(*args, **kwargs)
@@ -136,6 +146,49 @@ class ModularBot(telepot.helper.ChatHandler):
             elif callback_data == 'statistics':
                 text, keyboard = workflow_manager.get_statistics_menu()
                 self._edit_message(chat_id, text, keyboard, query_id)
+                
+            # فاز 4: handlers برای قالب‌ها و تگ‌گذاری
+            elif PHASE4_AVAILABLE and callback_data == 'template_main_menu':
+                text, keyboard = template_ui_manager.get_template_main_menu()
+                self._edit_message(chat_id, text, keyboard, query_id)
+                
+            elif PHASE4_AVAILABLE and callback_data == 'template_library':
+                text, keyboard = template_ui_manager.get_template_library_menu()
+                self._edit_message(chat_id, text, keyboard, query_id)
+                
+            elif PHASE4_AVAILABLE and action == 'template' and len(parts) >= 2:
+                sub_action = parts[1]
+                
+                if sub_action == 'category' and len(parts) >= 3:
+                    category = parts[2]
+                    text, keyboard = template_ui_manager.get_category_templates_menu(category)
+                    self._edit_message(chat_id, text, keyboard, query_id)
+                    
+                elif sub_action == 'preview' and len(parts) >= 3:
+                    template_name = '_'.join(parts[2:])
+                    text, keyboard = template_ui_manager.get_template_preview_menu(template_name)
+                    self._edit_message(chat_id, text, keyboard, query_id)
+                    
+            elif PHASE4_AVAILABLE and callback_data == 'create_template':
+                text, keyboard = template_ui_manager.get_template_builder_menu(user_id, 'start')
+                self._edit_message(chat_id, text, keyboard, query_id)
+                
+            elif PHASE4_AVAILABLE and callback_data == 'smart_suggestions':
+                text, keyboard = template_ui_manager.get_smart_suggestions_menu()
+                self._edit_message(chat_id, text, keyboard, query_id)
+                
+            elif PHASE4_AVAILABLE and callback_data == 'ab_testing':
+                text, keyboard = template_ui_manager.get_ab_testing_menu()
+                self._edit_message(chat_id, text, keyboard, query_id)
+                
+            elif PHASE4_AVAILABLE and callback_data == 'template_analytics':
+                text, keyboard = template_ui_manager.get_template_analytics_menu()
+                self._edit_message(chat_id, text, keyboard, query_id)
+                
+            # فاز 3: handlers برای قوانین پیشرفته  
+            elif PHASE4_AVAILABLE and callback_data == 'advanced_rules_main':
+                # این handler را می‌توان در فاز بعد پیاده‌سازی کرد
+                self.bot.answerCallbackQuery(query_id, "قوانین پیشرفته در فاز بعد فعال خواهد شد")
                 
             elif callback_data == 'create_workflow':
                 self._start_workflow_creation(chat_id, user_id, query_id)

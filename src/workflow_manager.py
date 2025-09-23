@@ -5,6 +5,14 @@ from database import db
 from rule_engine import rule_engine
 from channel_validator import channel_validator
 
+# Import فاز 4 components
+try:
+    from template_ui_manager import template_ui_manager
+    from advanced_rule_manager import advanced_rule_manager
+    PHASE4_AVAILABLE = True
+except ImportError:
+    PHASE4_AVAILABLE = False
+
 class WorkflowManager:
     """مدیریت رابط کاربری ورک فلوها"""
     
@@ -15,10 +23,19 @@ class WorkflowManager:
         """منوی اصلی مدیریت ورک فلوها"""
         keyboard = [
             [InlineKeyboardButton(text='🔄 مدیریت ورک فلوها', callback_data='workflows_list')],
-            [InlineKeyboardButton(text='➕ ایجاد ورک فلو جدید', callback_data='create_workflow')],
+            [InlineKeyboardButton(text='➕ ایجاد ورک فلو جدید', callback_data='create_workflow')]
+        ]
+        
+        # فاز 4: قالب‌ها و تگ‌گذاری
+        if PHASE4_AVAILABLE:
+            keyboard.append([InlineKeyboardButton(text='🎨 مدیریت قالب‌ها (فاز 4)', callback_data='template_main_menu')])
+            keyboard.append([InlineKeyboardButton(text='⚙️ قوانین پیشرفته (فاز 3)', callback_data='advanced_rules_main')])
+        
+        keyboard.extend([
             [InlineKeyboardButton(text='⚙️ تنظیمات کلی', callback_data='global_settings')],
             [InlineKeyboardButton(text='📊 آمار و گزارش', callback_data='statistics')]
-        ]
+        ])
+        
         return InlineKeyboardMarkup(inline_keyboard=keyboard)
     
     def get_workflows_list_menu(self) -> Tuple[str, InlineKeyboardMarkup]:

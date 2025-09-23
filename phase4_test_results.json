@@ -1,0 +1,151 @@
+{
+  "timestamp": "2025-09-23T06:39:13.812991",
+  "phase": 4,
+  "feature_name": "سیستم قالب و تگ",
+  "test_results": {
+    "passed": 28,
+    "failed": 1,
+    "total_tests": 29,
+    "details": [
+      {
+        "status": "passed",
+        "message": "متغیرهای قالب: 25 متغیر (هدف: 15+)"
+      },
+      {
+        "status": "passed",
+        "message": "اعمال قالب موفق در 0.44ms"
+      },
+      {
+        "status": "passed",
+        "message": "اعتبارسنجی قالب معتبر"
+      },
+      {
+        "status": "passed",
+        "message": "تشخیص قالب نامعتبر"
+      },
+      {
+        "status": "passed",
+        "message": "تشخیص موضوع: اقتصادی"
+      },
+      {
+        "status": "passed",
+        "message": "سرعت تحلیل: 1.93ms"
+      },
+      {
+        "status": "passed",
+        "message": "تشخیص موضوع: سرگرمی"
+      },
+      {
+        "status": "passed",
+        "message": "سرعت تحلیل: 0.12ms"
+      },
+      {
+        "status": "passed",
+        "message": "تشخیص موضوع: سرگرمی"
+      },
+      {
+        "status": "passed",
+        "message": "سرعت تحلیل: 0.08ms"
+      },
+      {
+        "status": "failed",
+        "message": "تعداد هشتگ کم: 0"
+      },
+      {
+        "status": "passed",
+        "message": "تشخیص احساسات مثبت"
+      },
+      {
+        "status": "passed",
+        "message": "قالب‌های آماده: 12 (هدف: 10+)"
+      },
+      {
+        "status": "passed",
+        "message": "نرخ موفقیت قالب‌ها: 100.0%"
+      },
+      {
+        "status": "passed",
+        "message": "دسته‌بندی قالب‌ها: 12 دسته"
+      },
+      {
+        "status": "passed",
+        "message": "ایجاد قالب سفارشی"
+      },
+      {
+        "status": "passed",
+        "message": "پیش‌نمایش قالب"
+      },
+      {
+        "status": "passed",
+        "message": "پیشنهادات قالب: 10 پیشنهاد"
+      },
+      {
+        "status": "passed",
+        "message": "سرعت قالب: 0.01ms (هدف: <50ms)"
+      },
+      {
+        "status": "passed",
+        "message": "سرعت تگ‌گذاری: 0.10ms"
+      },
+      {
+        "status": "passed",
+        "message": "سیستم آمارگیری عملکرد"
+      },
+      {
+        "status": "passed",
+        "message": "پردازش متن فارسی در قالب"
+      },
+      {
+        "status": "passed",
+        "message": "تگ‌گذاری متن فارسی"
+      },
+      {
+        "status": "passed",
+        "message": "پشتیبانی از تاریخ شمسی"
+      },
+      {
+        "status": "passed",
+        "message": "منوی اصلی قالب‌ها"
+      },
+      {
+        "status": "passed",
+        "message": "منوی کتابخانه قالب‌ها"
+      },
+      {
+        "status": "passed",
+        "message": "منوی ساخت قالب"
+      },
+      {
+        "status": "passed",
+        "message": "منوی راهنمای متغیرها"
+      },
+      {
+        "status": "passed",
+        "message": "مدیریت جلسات کاربر"
+      }
+    ]
+  },
+  "success_rate": 96.55172413793103,
+  "status": "🎉 عالی - فاز 4 آماده است!",
+  "performance_stats": {
+    "template_engine": {
+      "templates_processed": 116,
+      "cache_hits": 198,
+      "cache_hit_rate": "170.7%",
+      "average_processing_time": "0.03ms",
+      "total_processing_time": "3.00ms",
+      "preset_templates_count": 12,
+      "available_variables": 25
+    },
+    "tagging_system": {
+      "messages_analyzed": 13,
+      "tags_generated": 33,
+      "processing_time": 3.125905990600586,
+      "accuracy_score": 0,
+      "average_processing_time": "0.24ms",
+      "tags_per_message": "2.5",
+      "topic_categories": 8,
+      "content_patterns": 8
+    }
+  }
+}

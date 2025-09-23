@@ -1,0 +1,90 @@
+{
+  "timestamp": "2025-09-23T05:25:03.735292",
+  "total_tests": 22,
+  "passed": 21,
+  "failed": 1,
+  "success_rate": 95.45454545454545,
+  "status": "🎉 عالی",
+  "detailed_results": {
+    "database": {
+      "passed": 3,
+      "failed": 0,
+      "details": [
+        "✅ اتصال پایگاه داده موفق",
+        "✅ 2 ورک فلو یافت شد",
+        "✅ جدول لاگ‌های اجرا موجود"
+      ]
+    },
+    "advanced_engine": {
+      "passed": 2,
+      "failed": 1,
+      "details": [
+        "✅ پردازش پیام ساده: پیام به درستی پردازش شد",
+        "❌ بلاک پیام اسپم: نتیجه غیرمنتظره",
+        "✅ پردازش متن مختلط: پیام به درستی پردازش شد"
+      ]
+    },
+    "priority_system": {
+      "passed": 2,
+      "failed": 0,
+      "details": [
+        "✅ مرتب‌سازی اولویت قوانین صحیح",
+        "✅ مرتب‌سازی خودکار اولویت‌ها"
+      ]
+    },
+    "regex_patterns": {
+      "passed": 5,
+      "failed": 0,
+      "details": [
+        "✅ الگو phone_numbers: تطبیق صحیح",
+        "✅ الگو email_addresses: تطبیق صحیح",
+        "✅ الگو urls: تطبیق صحیح",
+        "✅ الگو telegram_channels: تطبیق صحیح",
+        "✅ الگو persian_text: تطبیق صحیح"
+      ]
+    },
+    "cache_system": {
+      "passed": 2,
+      "failed": 0,
+      "details": [
+        "✅ بهبود عملکرد cache: 0.0008s -> 0.0005s",
+        "✅ cache hits: 3"
+      ]
+    },
+    "debugging_system": {
+      "passed": 3,
+      "failed": 0,
+      "details": [
+        "✅ گزارش debug موفق",
+        "✅ 2 مرحله پردازش ثبت شد",
+        "✅ گزارش عملکرد تولید شد"
+      ]
+    },
+    "performance": {
+      "passed": 2,
+      "failed": 0,
+      "details": [
+        "✅ سرعت پردازش: 2105.8 پیام/ثانیه",
+        "✅ اندازه cache مناسب: 2"
+      ]
+    },
+    "conditional_rules": {
+      "passed": 2,
+      "failed": 0,
+      "details": [
+        "✅ قانون شرطی: شرط برآورده شد",
+        "✅ قانون شرطی: عدم اجرا صحیح"
+      ]
+    }
+  },
+  "engine_stats": {
+    "processed_messages": 107,
+    "blocked_messages": 0,
+    "rule_applications": 1,
+    "cache_hits": 103,
+    "errors": 0,
+    "cache_size": 3,
+    "regex_cache_size": 0,
+    "predefined_patterns_count": 14
+  }
+}
